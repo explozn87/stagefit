@@ -113,7 +113,7 @@ body.m-aud .aud-only{display:inline-flex !important}
 #view3dCtl{flex:1;min-width:0;display:flex;gap:8px}
 .vpseg button{padding:6px 4px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13.5px}
 .vpseg button small{font-weight:400;font-size:11px;opacity:.75}
-#zoneView{flex:0 0 auto;max-width:160px;order:-1;border:2px solid var(--accent);background:#eef0ff;color:var(--accent);font-weight:600}
+#zoneView{flex:0 0 auto;max-width:150px;align-self:center;margin:0 3px;border:2px solid var(--accent);background:#eef0ff;color:var(--accent);font-weight:600}   /* 11-29 명근 「객석에서 바로 오른쪽에」: 시점 단추 줄 안, 객석에서 바로 다음 */
 /* 11-29 명근 「구역 고르는 곳이 멀리 떨어져 있어 헷갈림」: 「객석에서」 바로 왼쪽에 붙이고 강조, 객석에서를 누르면 잠깐 깜빡인다 */
 @keyframes zpick{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}50%{box-shadow:0 0 0 5px rgba(79,70,229,.35)}}
 #zoneView.pick{animation:zpick .8s ease-in-out 3}
@@ -521,7 +521,7 @@ body.demo{--v3dh:clamp(300px, calc(100vh - 256px - 80px), 860px)}   /* 11-29 자
   #viewLabel{font-size:12px}
   /* 「객석에서」일 때 구역 목록은 시점 버튼 아랫줄 — 같은 줄에 끼면 버튼 글자가 두세 줄로 꺾였다 */
   #view3dCtl{flex-wrap:wrap}
-  #zoneView{flex:1 1 100%;max-width:none;order:2}
+  #vpSeg{flex-wrap:wrap} #zoneView{flex:1 1 100%;max-width:none;order:2;margin:2px 0 0}
   /* 결과 카드: 첫 화면에 「③ 검토서」 단추까지 들어오게 줄 수를 줄인다(차이 줄은 바뀐 뒤에만, 추정 주석은 맨 아래) */
   #metricCard{padding:10px 12px;display:flex;flex-direction:column}
   .mhead{flex-wrap:nowrap;align-items:baseline;margin-bottom:8px}
@@ -661,11 +661,10 @@ body.demo{--v3dh:clamp(300px, calc(100vh - 256px - 80px), 860px)}   /* 11-29 자
     <div class="vprow">
       <div id="view3dCtl">
         <div class="seg sel vpseg" id="vpSeg">
-          <button type="button" data-vp="seat" aria-pressed="false"><span data-i="vpSeat">객석에서</span><small data-i="vpSeatS">구역 고르기</small></button>
+          <button type="button" data-vp="seat" aria-pressed="false"><span data-i="vpSeat">객석에서</span><small data-i="vpSeatS">구역 고르기</small></button><select id="zoneView" data-ia="zonePickA"></select>
           <button type="button" data-vp="stage" aria-pressed="false"><span data-i="vpStage">무대에서</span><small data-i="vpStageS">무대 앞 가운데</small></button>
           <button type="button" data-vp="venue" aria-pressed="true"><span data-i="vpVenue">공연장 전체</span><small data-i="vpVenueS">돌려 보기</small></button>
         </div>
-        <select id="zoneView" data-ia="zonePickA"></select>
       </div>
     </div>
   </div>
